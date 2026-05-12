@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Utama - Fruit Match Game</title>
+    <link rel="stylesheet" href="menu.css">
+</head>
+<body>
+    <!-- Tombol Logout -->
+    <button id="logoutBtn" class="logout-btn">Keluar</button>
+    
+    <!-- Logo -->
+    <!-- <img src="assets/TILE.png" alt="Logo Game"> -->
+    
+    <!-- Container untuk Petunjuk dan Mini Leaderboard -->
+    <div class="content-wrapper">
+        <!-- Petunjuk -->
+        <div class="petunjuk">
+            <h2>Petunjuk Permainan</h2>
+            <hr>
+            <p>Pilih lama waktu untuk memainkan permainan.</p>
+            <p>Pilih 3 buah yang sama secara berurutan untuk mencetak skor.</p>
+            <p>Dapatkan poin sebanyak-banyaknya hingga waktu habis.</p>
+            <hr>
+            <h3>Selamat Berpetualang!</h3>
+        </div>
+
+        <!-- Mini Leaderboard (Top 5) -->
+        <div class="mini-leaderboard">
+            <h2>🏆 Top 5 Pemain</h2>
+            <hr>
+            <div id="miniLeaderboardList">
+                <p style="text-align: center; color: #c9d1d9;">Memuat data...</p>
+            </div>
+            <a href="leaderboard.html" class="view-full-btn">Lihat Selengkapnya</a>
+        </div>
+    </div>
+
+    <!-- Tombol Main -->
+    <div class="tombol">
+        <a href="index.html">🎮 MAIN SEKARANG 🎮</a> 
+    </div>
+
+<script src="home.js"></script>
+<script src="menu-leaderboard.js"></script>
+</body>
+</html>

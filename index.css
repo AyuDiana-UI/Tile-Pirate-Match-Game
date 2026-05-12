@@ -1,0 +1,381 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+
+body {
+    background-image: url(assets/main.png);
+    /* *PERUBAHAN DI SINI:* Menggunakan 100% 100% untuk memaksa gambar meregang dan mengisi penuh semua ruang. */
+    background-size: 100% 100%;
+    background-position: center center;
+    background-attachment: fixed;
+    /* Gambar tetap saat scroll */
+    background-repeat: no-repeat;
+    /* TIDAK mengulang gambar */
+
+    /* Tata Letak Konten Game di Tengah */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    /* Menggunakan 100% tinggi viewport untuk menampung konten */
+    height: 100vh;
+
+    font-family: 'Arial', sans-serif;
+    /* Ubah ini menjadi hidden, karena kita tidak ingin body di-scroll */
+    overflow: hidden;
+}
+
+h1 {
+    color: white;
+
+}
+
+.container {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(6px);
+    /* background: rgba(255, 255, 255, 0.95); */
+    padding: 15px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    width: 80%;
+    height: 92vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.atas {
+    display: flex;
+    flex-direction: row;
+    margin-bottom: 20px;
+    gap: 25%;
+}
+
+.mode-selector {
+    margin-bottom: 8px;
+}
+
+.mode-selector label {
+    color: #000000;
+    font-weight: bold;
+    font-size: 1.4em;
+    margin-right: 8px;
+}
+
+.mode-selector select {
+    padding: 5px 12px;
+    font-size: 0.8em;
+    border: 2px solid #a2744b;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.game-info {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 10px;
+    gap: 10px;
+}
+
+.info-box {
+    background: rgb(21, 36, 80);
+    color: white;
+    padding: 6px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    width: 250px;
+    /* flex: 1; */
+}
+
+.info-label {
+    font-size: 0.7em;
+    margin-bottom: 2px;
+}
+
+.info-value {
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+#gameBoard {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    gap: 3px;
+    margin: 0 auto;
+    padding: 10px;
+    background: rgb(52, 78, 122);
+    border-radius: 15px;
+    box-shadow: inset 0 5px 15px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    aspect-ratio: 1;
+    flex-shrink: 1;
+    min-height: 0;
+}
+
+.fruit {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border-radius: 8px;
+    background: white;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    user-select: none;
+}
+
+.fruit-img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.fruit:hover {
+    transform: scale(1.1);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.fruit.selected {
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+    transform: scale(1.15);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+}
+
+.fruit.matched {
+    animation: pop 0.5s ease;
+}
+
+@keyframes pop {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.3) rotate(10deg);
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: scale(0);
+        opacity: 0;
+    }
+}
+
+@keyframes fall {
+    from {
+        transform: translateY(-100px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.fruit.falling {
+    animation: fall 0.4s ease;
+}
+
+.button-container button {
+    margin-top: 10px;
+    margin-bottom: 10px;
+    width: 200px;
+    padding: 10px 25px;
+    font-size: 1.5em;
+    background: #8B0000;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s;
+}
+
+.button-container button:hover {
+    transform: scale(1.05);
+}
+
+.button-container button:active {
+    transform: scale(0.95);
+}
+
+.combo {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2.5em;
+    font-weight: bold;
+    color: #FFD700;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+    pointer-events: none;
+    opacity: 0;
+    animation: comboAnim 1s ease;
+    z-index: 1000;
+}
+
+@keyframes comboAnim {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.5);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.2);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -80%) scale(1);
+    }
+}
+
+.high-score {
+    color: #FFD700;
+    font-size: 0.85em;
+    margin-top: 5px;
+}
+
+.game-over-popup {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+}
+
+.game-over-popup.show {
+    display: flex;
+}
+
+.popup-content {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(6px);
+    padding: 40px 50px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    animation: popupAppear 0.4s ease;
+}
+
+@keyframes popupAppear {
+    from {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.popup-content h2 {
+    color: #ba0000;
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.popup-content .final-score {
+    color: #000000;
+    font-size: 1.3em;
+    margin: 15px 0;
+}
+
+.popup-content .score-number {
+    color: #FFD700;
+    font-size: 2em;
+    font-weight: bold;
+    display: block;
+    margin: 10px 0;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.popup-content a {
+    display: block;
+    width: 220px;
+    /* lebar sama */
+    height: 50px;
+    /* tinggi sama */
+    line-height: 30px;
+    /* membantu vertikal center */
+    margin: 10px auto;
+    /* jarak + auto = posisi tengah */
+    padding: 10px 0;
+    /* ruang dalam */
+    font-size: 1em;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn-replay {
+    background: #7ea5cf;
+    border: 1px solid #4c7399;
+    transition: 0.2s;
+}
+
+.btn-replay:hover {
+    background: #6b94bd;
+    transform: translateY(-2px);
+}
+
+/* tombol menu */
+.btn-menu {
+    background: #0a304b;
+    border: 1px solid #184a6e;
+    color: white;
+    transition: 0.2s;
+}
+
+.btn-menu:hover {
+    background: #092940;
+    transform: translateY(-2px);
+}
+
+.back-button-container {
+    width: 200px;
+    height: 30px;
+}
+
+.back-button {
+    text-decoration: none;
+    display: block;
+    /* Agar properti padding berfungsi */
+    padding: 10px 15px;
+    background: #0a304b;
+    border: 1px solid #184a6e;
+    color: white;
+    border-radius: 8px;
+    font-weight: bold;
+    /* box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); */
+    transition: transform 0.2s, background 0.2s;
+}
+
+.back-button:hover {
+    background: #092940;
+}

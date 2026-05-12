@@ -1,0 +1,100 @@
+* {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background-image: url(assets/home.png);
+    /* **PERUBAHAN DI SINI:** Menggunakan 100% 100% untuk memaksa gambar meregang dan mengisi penuh semua ruang. */
+    background-size: 100% 100%;
+    background-position: center center;
+    background-attachment: fixed;
+    /* Gambar tetap saat scroll */
+    background-repeat: no-repeat;
+    /* TIDAK mengulang gambar */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* Gaya untuk Leaderboard */
+.leaderboard-container {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(6px);
+    padding: 30px 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    width: 90%;
+    max-width: 600px;
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+}
+
+
+
+.leaderboard-container h2 {
+    /* color: #000000; */
+    margin-bottom: 10px;
+    font-size: 2em;
+}
+
+.leaderboard-container .subtitle {
+    color: #809ccd;
+    font-size: 1em;
+    margin-bottom: 25px;
+}
+
+#highScoreTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+#highScoreTable th,
+#highScoreTable td {
+    border: 1px solid #0d2241;
+    padding: 12px;
+    color: #4e342e;
+}
+
+#highScoreTable thead th {
+    background: #0e2f5a;
+    color: white;
+    font-weight: bold;
+}
+
+#highScoreTable tbody tr:hover {
+    background-color: #eee0c8;
+    cursor: default;
+}
+
+/* Gaya Tombol Kembali (untuk awal.html, login.html, leaderboard.html) */
+.back-button-container {
+    width: 200px;
+    height: 30px;
+    margin-bottom: 20px;
+}
+
+.back-button {
+    text-decoration: none;
+    display: block;
+    /* Agar properti padding berfungsi */
+    padding: 10px 15px;
+    background: #0a304b;
+    border: 1px solid #184a6e;
+    color: white;
+    border-radius: 8px;
+    font-weight: bold;
+    /* box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); */
+    transition: transform 0.2s, background 0.2s;
+}
+
+.back-button:hover {
+    background: #092940;
+}

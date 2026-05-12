@@ -1,0 +1,251 @@
+/* 1. Reset standar */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* 2. Body */
+body {
+  background-image: url(assets/home.png);
+  background-size: 100% 100%;
+  background-position: center center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  overflow: auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* Tombol Logout */
+.logout-btn {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  padding: 12px 24px;
+  background: #d32f2f;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(211, 47, 47, 0.4);
+  transition: all 0.3s ease;
+  z-index: 1000;
+}
+
+.logout-btn:hover {
+  background: #b71c1c;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(211, 47, 47, 0.6);
+}
+
+/* Logo */
+img {
+  width: 200px;
+  margin-bottom: 30px;
+}
+
+/* Container untuk Petunjuk dan Mini Leaderboard */
+.content-wrapper {
+  display: flex;
+  gap: 30px;
+  align-items: stretch;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+/* AREA PETUNJUK */
+.petunjuk {
+  background: rgba(10, 48, 75, 0.95);
+  backdrop-filter: blur(6px);
+  width: 340px;
+  padding: 25px;
+
+  border-radius: 12px;
+  color: white;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.petunjuk h2 {
+  color: #ffffff;
+  margin-bottom: 15px;
+  text-align: center;
+  font-size: 1.5em;
+}
+
+.petunjuk p {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 10px;
+  color: #c9d1d9;
+}
+
+.petunjuk h3 {
+  text-align: center;
+  margin-top: 15px;
+  color: #ffd700;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid #fefeff;
+  margin: 15px 0;
+}
+
+/* MINI LEADERBOARD (TOP 5) */
+.mini-leaderboard {
+  background: rgba(10, 48, 75, 0.95);
+  backdrop-filter: blur(6px);
+  width: 340px;
+  padding: 25px;
+  border-radius: 12px;
+  color: white;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+}
+
+.mini-leaderboard h2 {
+  color: #ffffff;
+  margin-bottom: 15px;
+  text-align: center;
+  font-size: 1.5em;
+}
+
+#miniLeaderboardList {
+  flex: 1;
+  min-height: 200px;
+}
+
+.leaderboard-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 15px;
+  margin-bottom: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+
+.leaderboard-item:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateX(5px);
+}
+
+.leaderboard-item.current-user {
+  background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+  color: #0a304b;
+  font-weight: bold;
+}
+
+.leaderboard-rank {
+  font-size: 1.2em;
+  font-weight: bold;
+  min-width: 50px;
+}
+
+.leaderboard-name {
+  flex: 1;
+  text-align: left;
+  margin: 0 15px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.leaderboard-score {
+  font-size: 1.1em;
+  font-weight: bold;
+  color: #ffd700;
+}
+
+.leaderboard-item.current-user .leaderboard-score {
+  color: #0a304b;
+}
+
+/* Tombol Lihat Selengkapnya */
+.view-full-btn {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  padding: 12px 20px;
+  margin-top: 15px;
+  background: #ffd700;
+  color: #0a304b;
+  font-weight: bold;
+  border-radius: 8px;
+  transition: all 0.3s;
+  box-shadow: 0 4px 10px rgba(255, 215, 0, 0.3);
+}
+
+.view-full-btn:hover {
+  background: #ffed4e;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(255, 215, 0, 0.5);
+}
+
+/* AREA TOMBOL MAIN */
+.tombol {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+  max-width: 500px;
+}
+
+.tombol a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+  width: 100%;
+  height: 100px;
+  background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+  color: #0a304b;
+  font-weight: bold;
+  font-size: 1.8em;
+  border-radius: 12px;
+  border: 3px solid #ffed4e;
+  transition: all 0.3s;
+  box-shadow: 0 8px 20px rgba(255, 215, 0, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.tombol a:hover {
+  background: linear-gradient(135deg, #ffed4e 0%, #ffd700 100%);
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 30px rgba(255, 215, 0, 0.6);
+}
+
+/* Responsive Design
+@media (max-width: 768px) {
+  img {
+    width: 150px;
+  }
+
+  .content-wrapper {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .petunjuk,
+  .mini-leaderboard {
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .tombol a {
+    height: 80px;
+    font-size: 1.5em;
+  }
+} */

@@ -1,0 +1,205 @@
+* {
+    /* Hapus display: flex; flex-direction: column; dari sini */
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, Helvetica, sans-serif;
+    /* Reset properti flex yang tidak perlu di semua elemen */
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-image: url(assets/login.png);
+    /* **PERUBAHAN DI SINI:** Menggunakan 100% 100% untuk memaksa gambar meregang dan mengisi penuh semua ruang. */
+    background-size: 100% 100%;
+    background-position: center center;
+    background-attachment: fixed;
+    /* Gambar tetap saat scroll */
+    background-repeat: no-repeat;
+    /* TIDAK mengulang gambar */
+    /* body akan menjadi container utama flex */
+    display: flex;
+    flex-direction: row;
+    /* Biarkan konten horizontal di body */
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* LOGIN CONTAINER - PENTING: Mengatur logo dan form agar berdampingan */
+.login-container {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(6px);
+    display: flex;
+    flex-direction: row;
+    /* Mengatur item (foto dan form) secara horizontal */
+    padding: 0;
+    /* Hapus padding agar kontrol lebih mudah */
+    border-radius: 25px;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
+    text-align: center;
+    align-items: stretch;
+    width: 90%;
+    max-width: 900px;
+    /* Tingkatkan max-width untuk menampung dua elemen */
+    overflow: hidden;
+    /* Penting untuk menjaga border-radius */
+}
+
+/* Bagian Logo/Foto */
+.foto {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(6px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Atur lebar agar logo menempati ruang di sebelah kiri */
+    flex: 1;
+    /* Ambil proporsi 1 dari 2 */
+    min-width: 300px;
+    padding: 20px;
+}
+
+.login-container img {
+    margin-left: 50px;
+    height: 250px;
+    /* Tingkatkan ukuran logo sedikit */
+    transition: all 0.3s ease;
+    border-radius: 10px;
+}
+
+.login-container img:hover {
+    transform: scale(1.05);
+    /* Sedikit efek hover berbeda */
+}
+
+/* Form Login/Signup */
+.login-form {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(6px);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    flex: 1;
+    /* Ambil proporsi 1 dari 2 */
+    padding: 50px 40px;
+    /* Beri padding di sekitar form */
+}
+
+.login-form h2 {
+    color: #5d4037;
+    margin: 10px auto 20px auto;
+}
+
+.input-group {
+    margin-top: 0;
+    /* Sesuaikan margin-top */
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    /* Label dan input align kiri */
+}
+
+.input-group label {
+    display: block;
+    text-align: left;
+    /* color: #1f3b61; */
+    font-weight: bold;
+    margin-bottom: 8px;
+    font-size: 0.95em;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 15px 20px;
+    border: 2px solid #a1887f;
+    border-radius: 12px;
+    font-size: 1em;
+    transition: all 0.3s ease;
+    color: #4e342e;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #6d4c41;
+    box-shadow: 0 0 15px rgba(109, 76, 65, 0.3);
+    transform: translateY(0);
+    /* Hapus transform untuk fokus agar tidak aneh */
+}
+
+.input-group input::placeholder {
+    color: #bcaaa4;
+}
+
+.login-btn {
+    padding: 15px 30px;
+    font-size: 1.2em;
+    background: linear-gradient(135deg, #859cc9 0%, #1b304e 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    margin-top: 15px;
+    /* Sedikit lebih banyak margin di atas tombol */
+}
+
+.login-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+    background: linear-gradient(135deg, #4d5a75 0%, #0f1a2a 100%);
+}
+
+.error-message {
+    color: #d32f2f;
+    font-size: 0.9em;
+    margin-top: 10px;
+    display: none;
+    background: rgba(211, 47, 47, 0.1);
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #d32f2f;
+    width: 100%;
+    /* Agar pesan error ikut lebar input */
+    box-sizing: border-box;
+}
+
+.form-toggle {
+    margin-top: 20px;
+    color: #5d4037;
+    font-size: 0.9em;
+}
+
+.form-toggle a {
+    color: #6d4c41;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.form-toggle a:hover {
+    color: #8d6e63;
+}
+
+.success-message {
+    color: #388e3c;
+    font-size: 0.9em;
+    margin-top: 10px;
+    display: none;
+    background: rgba(56, 142, 60, 0.1);
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #388e3c;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruit Match 3 Game</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="container">
+        <div class="atas">
+            <div class="back-button-container">
+                <a href="home.html" class="back-button">Kembali</a>
+            </div>
+            <div class="mode-selector">
+                <label for="timeMode">Pilih Waktu:</label>
+                <select id="timeMode">
+                    <option value="15">15 Detik</option>
+                    <option value="30">30 Detik</option>
+                    <option value="60">1 Menit</option>
+                    <option value="120">2 Menit</option>
+                    <option value="180">3 Menit</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="game-info">
+            <div class="info-box" style="background-color: yellow; color: #000;">
+                <div class="info-label">Skor Tertinggi</div>
+                <div class="info-value" id="highScore">0</div>
+            </div>
+            <div class="info-box">
+                <div class="info-label">Waktu</div>
+                <div class="info-value" id="timer">30</div>
+            </div>
+            <div class="info-box">
+                <div class="info-label">Skor</div>
+                <div class="info-value" id="score">0</div>
+            </div>
+        </div>
+        <div class="button-container">
+            <button id="newGameBtn">Mulai Game</button>
+        </div>
+
+        <div id="gameBoard"></div>
+
+    </div>
+
+    <div class="game-over-popup" id="gameOverPopup">
+        <div class="popup-content">
+            <h2>GAME OVER!</h2>
+
+            <div class="final-score">
+                Total Skor
+                <span class="score-number" id="popupScore">0</span>
+            </div>
+            
+                <a class="btn-replay" id="replayBtn">Main Lagi</a>
+                <a class="btn-menu" id="menuBtn">Kembali ke Menu</a>
+        </div>
+    </div>
+
+<script src="main.js"></script>
+</body>
+</html>
